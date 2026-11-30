@@ -3,7 +3,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
 
 # FLUX 3 Image Klein for Nuke
-## Runs Flux 3 Klein in an Inference node
+## Runs Flux 3 Image Klein in an Inference node
 Native, local, dependency-free image editing at 1024x1024px.   
 
 ### Installation
