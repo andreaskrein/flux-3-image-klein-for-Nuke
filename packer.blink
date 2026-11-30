@@ -1,0 +1,29 @@
+// Fixed dual-1024 layout. Output format/bounds must be 1152 square.
+kernel Flux3Packer : ImageComputationKernel<ePixelWise>
+{
+  Image<eRead, eAccessRandom, eEdgeConstant> input;
+  Image<eRead, eAccessRandom, eEdgeConstant> ref;
+  Image<eRead, eAccessRandom, eEdgeConstant> text;
+  Image<eWrite, eAccessPoint> dst;
+  void process(int2 pos)
+  {
+    for (int c=0; c<4; c++) {
+      int i=c*1327104+(1151-pos.y)*1152+pos.x;
+      float value=0.0f;
+      if (i>=524288 && i<1048576) {
+        int j=i-524288;
+        value=input(j%1024,1023-j/1024,0);
+      } else if (i>=1048576 && i<1572864) {
+        int j=i-1048576;
+        value=ref(j%1024,1023-j/1024,0);
+      } else if (i>=1572864 && i<4849664) {
+        int j=i-1572864;
+        int p=j%1048576;
+        value=text(p%1024,1023-p/1024,j/1048576);
+      } else if (i==5308415) {
+        value=text(1023,0,3);
+      }
+      dst(c)=value;
+    }
+  }
+};
