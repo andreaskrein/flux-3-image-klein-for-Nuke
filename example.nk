@@ -1,0 +1,267 @@
+#! /Applications/Nuke17.1v2/Nuke17.1v2.app/Contents/MacOS/libnuke-17.1.2.dylib -nx
+version 17.1 v2
+define_window_layout_xml {<?xml version="1.0" encoding="UTF-8"?>
+<layout version="1.0">
+    <window x="0" y="30" w="1816" h="972" screen="0">
+        <splitter orientation="1">
+            <split size="40"/>
+            <dock id="" hideTitles="1" activePageId="Toolbar.1">
+                <page id="Toolbar.1"/>
+            </dock>
+            <split size="1153" stretch="1"/>
+            <splitter orientation="2">
+                <split size="559"/>
+                <dock id="" activePageId="Viewer.1">
+                    <page id="Viewer.1"/>
+                </dock>
+                <split size="393"/>
+                <dock id="" activePageId="DAG.1">
+                    <page id="DAG.1"/>
+                    <page id="Curve Editor.1"/>
+                    <page id="DopeSheet.1"/>
+                    <page id="Error Console.1"/>
+                </dock>
+            </splitter>
+            <split size="615"/>
+            <dock id="" activePageId="Properties.1" focus="true">
+                <page id="Properties.1"/>
+                <page id="uk.co.thefoundry.backgroundrenderview.1"/>
+                <page id="Scenegraph.1"/>
+                <page id="uk.co.thefoundry.scripteditor.1"/>
+            </dock>
+        </splitter>
+    </window>
+</layout>
+}
+Root {
+ inputs 0
+ name /Users/user/Dev/Flux-3-klein-for-Nuke/releases/flux-3-image-klein/example.nk
+ last_frame 1
+ format "1024 1024 0 0 1024 1024 1 Flux3Output"
+ colorManagement Nuke
+ workingSpaceLUT linear
+ monitorLut sRGB
+ monitorOutLUT rec709
+ int8Lut sRGB
+ int16Lut sRGB
+ logLut Cineon
+ floatLut linear
+}
+Read {
+ inputs 0
+ file_type png
+ file /Users/user/Dev/Flux-3-klein-for-Nuke/exports/fixed512/reference.png
+ origset true
+ name Flux3Before1
+ xpos 0
+ ypos -31
+}
+Reformat {
+ format "1024 1024 0 0 1024 1024 1 square_1K"
+ filter Parzen
+ name Reformat1
+ xpos 0
+ ypos 59
+}
+Colorspace {
+ colorspace_out sRGB
+ name Colorspace1
+ xpos 0
+ ypos 91
+}
+Read {
+ inputs 0
+ file_type png
+ file /Users/user/Dev/Flux-3-klein-for-Nuke/outputs/dual512-20261103-174110/donor.png
+ origset true
+ name Flux3Donor1
+ xpos -135
+ ypos -30
+}
+Reformat {
+ format "1024 1024 0 0 1024 1024 1 square_1K"
+ name Reformat2
+ xpos -135
+ ypos 60
+}
+Colorspace {
+ colorspace_out sRGB
+ name Colorspace2
+ xpos -135
+ ypos 92
+}
+Dot {
+ name Dot1
+ xpos -101
+ ypos 165
+}
+Group {
+ inputs 0
+ name Prompt
+ xpos 151
+ ypos 168
+ addUserKnob {20 prompt_controls l Prompt}
+ addUserKnob {43 prompt l "Editing instruction"}
+ prompt "Use image 1, the robot, as the output image. Preserve its robot, background, colors, and composition. Ignore image 2, the stripes.\n"
+ addUserKnob {26 token_status l Tokenizer T "Encoded 40 active tokens / 80"}
+ addUserKnob {7 id_lut +HIDDEN}
+ id_lut {{curve 151644 872 198 10253 2168 220 16 11 279 12305 11 438 279 2550 2168 13 81306 1181 12305 11 4004 11 7987 11 323 18037 13 38971 2168 220 17 11 279 54688 624 151645 198 151644 77091 198 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 151643 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}}
+ addUserKnob {7 mask_lut +HIDDEN}
+ mask_lut {{curve 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0}}
+ addUserKnob {22 encodePrompt l "Encode prompt" -STARTLINE T "import runpy\nfrom pathlib import Path\nrunpy.run_path(str(Path(nuke.root().name()).resolve().parent / \"tokenizer.py\"))\[\"update_group\"](nuke.thisNode(), buckets=True, max_tokens=160)"}
+}
+ Constant {
+  inputs 0
+  format "1024 1024 0 0 1024 1024 1 Flux3Tokens1024"
+  name Carrier
+  xpos -40
+  ypos 15
+  postage_stamp false
+ }
+ Expression {
+  channel0 {rgba.red -rgba.green -rgba.blue none}
+  expr0 (x+(height-1-y)*width)<160?parent.id_lut((x+(height-1-y)*width)):(x+(height-1-y)*width)<320?parent.mask_lut((x+(height-1-y)*width)-160):0
+  channel1 {-rgba.red rgba.green -rgba.blue none}
+  expr1 0
+  channel2 {-rgba.red -rgba.green rgba.blue none}
+  expr2 0
+  channel3 alpha
+  expr3 0
+  name TokenExpression
+  xpos -40
+  ypos 39
+ }
+ Output {
+  name Output
+  xpos -40
+  ypos 63
+ }
+end_group
+Group {
+ inputs 3
+ name Flux3ImageKlein
+ xpos 0
+ ypos 168
+ addUserKnob {20 edit l "Image Edit"}
+}
+ Input {
+  inputs 0
+  name Prompt
+  xpos 260
+  ypos -19
+ }
+ Inference {
+  modelFile "\[file join \[file dirname \[value root.name]] text_encoder.cat]"
+  serialiseKnob {}
+  name TextEncoder
+  label "\n"
+  xpos 260
+  ypos 81
+ }
+ Input {
+  inputs 0
+  name Ref
+  xpos 41
+  ypos -17
+  number 1
+ }
+ AddChannels {
+  channels alpha
+  name AddChannels2
+  xpos 41
+  ypos 37
+ }
+ Inference {
+  modelFile "\[file join \[file dirname \[value root.name]] image_encoder.cat]"
+  serialiseKnob {}
+  name ReferenceEncoder
+  xpos 41
+  ypos 81
+ }
+ Input {
+  inputs 0
+  name Input
+  xpos 152
+  ypos -19
+  number 2
+ }
+ AddChannels {
+  channels alpha
+  name AddChannels1
+  xpos 152
+  ypos 38
+ }
+ Inference {
+  modelFile "\[file join \[file dirname \[value root.name]] image_encoder.cat]"
+  serialiseKnob {}
+  name ImageEncoder
+  xpos 152
+  ypos 82
+ }
+ BlinkScript {
+  inputs 3
+  kernelSourceFile "\[file join \[file dirname \[value root.name]] packer.blink]"
+  recompileCount 12
+  ProgramGroup 1
+  KernelDescription "3 \"Flux3Packer\" iterate pixelWise 65f2596028c94cb86b5e80fff3948828e0b35b489f4890b6615c6e8e93824686 4 \"input\" Read Random \"ref\" Read Random \"text\" Read Random \"dst\" Write Point 0 0 3 \"inputconstEdgeColor\" Float 4 1 AAAAAAAAAAAAAAAAAAAAAA== \"refconstEdgeColor\" Float 4 1 AAAAAAAAAAAAAAAAAAAAAA== \"textconstEdgeColor\" Float 4 1 AAAAAAAAAAAAAAAAAAAAAA=="
+  kernelSource "// Fixed dual-1024 layout. Output format/bounds must be 1152 square.\nkernel Flux3Packer : ImageComputationKernel<ePixelWise>\n\{\n  Image<eRead, eAccessRandom, eEdgeConstant> input;\n  Image<eRead, eAccessRandom, eEdgeConstant> ref;\n  Image<eRead, eAccessRandom, eEdgeConstant> text;\n  Image<eWrite, eAccessPoint> dst;\n  void process(int2 pos)\n  \{\n    for (int c=0; c<4; c++) \{\n      int i=c*1327104+(1151-pos.y)*1152+pos.x;\n      float value=0.0f;\n      if (i>=524288 && i<1048576) \{\n        int j=i-524288;\n        value=input(j%1024,1023-j/1024,0);\n      \} else if (i>=1048576 && i<1572864) \{\n        int j=i-1048576;\n        value=ref(j%1024,1023-j/1024,0);\n      \} else if (i>=1572864 && i<4849664) \{\n        int j=i-1572864;\n        int p=j%1048576;\n        value=text(p%1024,1023-p/1024,j/1048576);\n      \} else if (i==5308415) \{\n        value=text(1023,0,3);\n      \}\n      dst(c)=value;\n    \}\n  \}\n\};"
+  rebuild ""
+  format "1152 1152 0 0 1152 1152 1 Flux3Carrier1152"
+  specifiedFormat true
+  rebuild_finalise ""
+  name PackFeatures
+  xpos 152
+  ypos 150
+ }
+ Crop {
+  box {0 0 1152 1152}
+  reformat true
+  crop false
+  name Crop1
+  xpos 152
+  ypos 182
+ }
+ Inference {
+  modelFile "\[file join \[file dirname \[value root.name]] sampler.cat]"
+  serialiseKnob {seed:1;steps:16;}
+  name Sampler
+  xpos 152
+  ypos 206
+ }
+ Inference {
+  modelFile "\[file join \[file dirname \[value root.name]] image_decoder.cat]"
+  serialiseKnob {}
+  name Decoder
+  xpos 152
+  ypos 230
+ }
+ Crop {
+  box {0 128 1024 1152}
+  reformat true
+  crop false
+  name VisibleImage
+  xpos 152
+  ypos 254
+ }
+ Output {
+  name Output
+  xpos 152
+  ypos 278
+ }
+end_group
+Colorspace {
+ colorspace_in sRGB
+ name Colorspace3
+ xpos 0
+ ypos 202
+}
+Viewer {
+ frame_range 1-1
+ colour_sample_bbox {-0.125 0.205078125 -0.123046875 0.20703125}
+ render_settings_schema false
+ monitorOutNDISenderName "NukeX - example - Viewer1"
+ monitorOutOutputTransform rec709
+ name Viewer1
+ xpos 0
+ ypos 255
+}
