@@ -13,13 +13,6 @@ and the Flux 3 Image Klein [image encoder](https://huggingface.co/andreaskrein/f
 3. Put all files into the same directory. There is no installation necessary,   
 the example script works as long as it stays within this directory.
 
-### Properties
-
-
-### Example
-
-
-
 > [!NOTE]
 > The minimum hardware requirements are 64GB RAM and 24GB VRAM on GPU setups, or 64GB unified RAM
 ### Notice
