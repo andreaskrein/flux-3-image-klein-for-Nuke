@@ -35,7 +35,7 @@ define_window_layout_xml {<?xml version="1.0" encoding="UTF-8"?>
 }
 Root {
  inputs 0
- name /Users/user/Dev/Flux-3-klein-for-Nuke/releases/flux-3-image-klein/example.nk
+ 
  last_frame 1
  format "1024 1024 0 0 1024 1024 1 Flux3Output"
  colorManagement Nuke
@@ -50,7 +50,7 @@ Root {
 Read {
  inputs 0
  file_type png
- file /Users/user/Dev/Flux-3-klein-for-Nuke/exports/fixed512/reference.png
+ file input.png
  origset true
  name Flux3Before1
  xpos 0
@@ -72,7 +72,7 @@ Colorspace {
 Read {
  inputs 0
  file_type png
- file /Users/user/Dev/Flux-3-klein-for-Nuke/outputs/dual512-20261103-174110/donor.png
+ file ref.png
  origset true
  name Flux3Donor1
  xpos -135
