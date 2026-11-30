@@ -8,7 +8,7 @@ Experimental implementation of Flux 3 Image Klein for Nuke Inference
 
 ### Installation
 1. Clone, or download and unzip the repo.
-2. Models not included. Get the text encoder [Qwen 3 VL](https://huggingface.co/andreaskrein/qwen-3-vl/resolve/main/text_encoder.cat), and the Flux 3 Image Klein [image encoder](https://huggingface.co/andreaskrein/flux-3-image-klein/resolve/main/image_encoder.cat), [decoder](https://huggingface.co/andreaskrein/flux-3-image-klein/resolve/main/image_decoder.cat), and [sampler](https://huggingface.co/andreaskrein/flux-3-image-klein/resolve/main/sampler.cat) 
+2. Models not included. Get the text encoder [Qwen 3 VL](https://huggingface.co/andreaskrein/qwen-3-vl/resolve/main/text_encoder.cat), and the Flux 3 Image Klein [image encoder](https://huggingface.co/andreaskrein/flux-3-image-klein/resolve/main/image_encoder.cat), [decoder](https://huggingface.co/andreaskrein/flux-3-image-klein/resolve/main/image_decoder.cat), and [sampler](https://huggingface.co/andreaskrein/flux-3-image-klein/resolve/main/sampler.cat). 
 3. Put all files into the same directory. There is no installation necessary, the example script works as long as it stays within this directory.
 
 ### Properties
