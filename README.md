@@ -3,13 +3,16 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
 
 # FLUX 3 Image Klein for Nuke
-## Runs Flux 3 Image Klein in an Inference node
-Native, local, dependency-free image editing at 1024x1024px.   
+## Dependency-free image editing at 1024x1024px
+Experimental implementation of Flux 3 Image Klein for Nuke Inference
 
 ### Installation
+1. Clone, or download and unzip the repo.
+2. Models not included. Get the text encoder Qwen 3 VL here, and the Flux 3 Image Klein image encoder, decoder, and sampler here 
+3. Put all files into the same directory. There is no installation necessary, the example script works as long as it stays within this directory.
 
-***   
 ### Properties
+
 
 ### Example
 
