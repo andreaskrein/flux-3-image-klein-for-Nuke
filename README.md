@@ -17,5 +17,5 @@ Native, local, dependency-free image editing at 1024x1024px.
 
 > [!NOTE]
 > The minimum hardware requirements are 64GB RAM and 24GB VRAM on GPU setups, or 64GB unified RAM
-### License
-flux-2-klein-4b_I2I_1024px.cat is an experimental implementation licensed under the Apache 2 License and is derived from **black-forest-labs/FLUX.2-klein-4B**. Although the Apache 2 License permits commercial use of the flux-2-klein-4b_I2I_1024px.cat code, the underlying pre-trained models, associated training data, and dependencies may be subject to separate — including non-commercial — licensing restrictions that are not covered by this license. Users should consult the original Flux 2 klein 4B repository for further information on applicable licensing terms and are solely responsible for ensuring that their intended use complies with all relevant restrictions. **No legal responsibility is assumed by the author for your use of results generated with this implementation.**
+### Notice
+This FLUX Model is licensed by Black Forest Labs Inc. under the FLUX Kommunity License. Copyright Black Forest Labs Inc. IN NO EVENT SHALL BLACK FOREST LABS INC. BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH USE OF THIS MODEL.
