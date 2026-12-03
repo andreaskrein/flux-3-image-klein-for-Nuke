@@ -69,12 +69,12 @@ def pieces(text):
 class Tokenizer:
     def __init__(self, directory=DATA):
         directory = Path(directory)
-        self.vocab = json.loads((directory / "vocab.json").read_text())
-        lines = (directory / "merges.txt").read_text().splitlines()
+        self.vocab = json.loads((directory / "vocab.json").read_text(encoding="utf-8"))
+        lines = (directory / "merges.txt").read_text(encoding="utf-8").splitlines()
         if lines and lines[0].startswith('#version:'):
             lines = lines[1:]
         self.ranks = {tuple(line.split()): i for i, line in enumerate(lines) if line}
-        config = json.loads((directory / "tokenizer_config.json").read_text())
+        config = json.loads((directory / "tokenizer_config.json").read_text(encoding="utf-8"))
         self.added = {}
         for key, token in config["added_tokens_decoder"].items():
             if any(token.get(flag) for flag in ("lstrip", "rstrip", "single_word", "normalized")):
