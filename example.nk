@@ -143,6 +143,10 @@ Group {
  xpos 0
  ypos 168
  addUserKnob {20 edit l "Image Edit"}
+ addUserKnob {26 flux_3_image_klein l "" +STARTLINE T "<b>FLUX 3</b>\nImage Klein"}
+ addUserKnob {26 "" +STARTLINE}
+ addUserKnob {41 seed l Seed T Sampler.seed}
+ addUserKnob {41 steps l "Steps (8 or 16)" T Sampler.steps}
 }
  Input {
   inputs 0
